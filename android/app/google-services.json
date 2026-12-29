@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "580432278777",
+    "project_id": "ariba-firebase",
+    "storage_bucket": "ariba-firebase.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:580432278777:android:e191f566fcf3126d97de28",
+        "android_client_info": {
+          "package_name": "com.example.secure_vault"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAG8PiAymw6Y89KYZ5Hrm0smDXKZ7mx-1Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
