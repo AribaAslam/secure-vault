@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../main.dart';
+import '../services/database_service.dart';
 
 class NewNoteScreen extends StatefulWidget {
   const NewNoteScreen({super.key});
@@ -13,6 +13,46 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
   final noteController = TextEditingController();
 
   String category = 'Notes';
+
+  // Save note in database
+  Future<void> saveNote() async {
+    if (titleController.text.trim().isEmpty ||
+        noteController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please fill all fields'),
+        ),
+      );
+      return;
+    }
+
+    try {
+      await DatabaseService.insertNote({
+        'title': titleController.text.trim(),
+        'category': category,
+        'details': noteController.text.trim(),
+        'createdAt': DateTime.now().toIso8601String(),
+      });
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Note saved successfully!'),
+        ),
+      );
+
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error saving note: $e'),
+        ),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -33,6 +73,7 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
           ),
         ],
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -40,6 +81,7 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
           children: [
             const Text('TITLE'),
             const SizedBox(height: 10),
+
             TextField(
               controller: titleController,
               decoration: const InputDecoration(
@@ -49,10 +91,12 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
                 border: OutlineInputBorder(),
               ),
             ),
+
             const SizedBox(height: 25),
 
             const Text('CATEGORY'),
             const SizedBox(height: 10),
+
             DropdownButtonFormField<String>(
               value: category,
               decoration: const InputDecoration(
@@ -82,8 +126,10 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
             ),
 
             const SizedBox(height: 25),
+
             const Text('PRIVATE NOTE'),
             const SizedBox(height: 10),
+
             TextField(
               controller: noteController,
               maxLines: 7,
@@ -96,14 +142,17 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
             ),
 
             const SizedBox(height: 25),
+
             const Center(
               child: Column(
                 children: [
-                  Icon(Icons.lock_outline,
-                      color: Color(0xFF66917D)),
+                  Icon(
+                    Icons.lock_outline,
+                    color: Color(0xFF66917D),
+                  ),
                   SizedBox(height: 8),
                   Text(
-                    'Encrypted on this device',
+                    'Stored on this device',
                     style: TextStyle(
                       color: Color(0xFF66917D),
                       fontWeight: FontWeight.bold,
@@ -115,30 +164,15 @@ class _NewNoteScreenState extends State<NewNoteScreen> {
             ),
 
             const SizedBox(height: 30),
+
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  if (titleController.text.trim().isEmpty ||
-                      noteController.text.trim().isEmpty) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Please fill all fields'),
-                      ),
-                    );
-                    return;
-                  }
-
-                  Navigator.pop(context, <String, String>{
-                    'title': titleController.text.trim(),
-                    'category': category,
-                    'details': noteController.text.trim(),
-                  });
-                },
+                onPressed: saveNote,
                 icon: const Icon(Icons.check),
                 label: const Text('Save Note'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: purple,
+                  backgroundColor: const Color(0xFF795581),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.all(18),
                   shape: RoundedRectangleBorder(
